@@ -1,0 +1,2781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swiftacare Commerce Centre</title>
+
+  <style>
+    :root {
+      --primary: #0057d9;
+      --primary-dark: #0048b5;
+      --primary-soft: #eaf2ff;
+      --sidebar: #ffffff;
+      --sidebar-active: #eef4ff;
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --muted-surface: #f8fafc;
+      --text: #101828;
+      --muted: #667085;
+      --soft: #98a2b3;
+      --border: #e4e7ec;
+      --border-strong: #d0d5dd;
+      --green: #079455;
+      --green-soft: #ecfdf3;
+      --red: #d92d20;
+      --red-soft: #fef3f2;
+      --amber: #dc6803;
+      --amber-soft: #fffaeb;
+      --purple: #6941c6;
+      --purple-soft: #f4f3ff;
+      --shadow: 0 12px 34px rgba(16, 24, 40, 0.10);
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.06);
+      --radius: 16px;
+      --sidebar-width: 292px;
+      --topbar-height: 68px;
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) 1fr;
+      grid-template-rows: var(--topbar-height) 1fr;
+      grid-template-areas:
+        "topbar topbar"
+        "sidebar main";
+    }
+
+    .topbar {
+      grid-area: topbar;
+      background: var(--primary);
+      color: #fff;
+      height: var(--topbar-height);
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 0 32px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      width: 244px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.15);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.1;
+    }
+
+    .brand span {
+      display: block;
+      color: rgba(255,255,255,.72);
+      font-size: 11px;
+      margin-top: 2px;
+    }
+
+    .search {
+      height: 44px;
+      width: min(560px, 45vw);
+      border-radius: 9px;
+      background: rgba(255,255,255,.14);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 16px;
+    }
+
+    .search input {
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: #fff;
+      width: 100%;
+    }
+
+    .search input::placeholder {
+      color: rgba(255,255,255,.75);
+    }
+
+    .top-actions {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .top-icon {
+      width: 40px;
+      height: 40px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #fff;
+    }
+
+    .top-icon:hover {
+      background: rgba(255,255,255,.13);
+    }
+
+    .sidebar {
+      grid-area: sidebar;
+      background: #303542;
+      color: #f8fafc;
+      padding: 20px 14px;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      border-right: 1px solid #252b36;
+    }
+
+    .sidebar::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+      display: none;
+    }
+
+    .nav-item {
+      min-height: 46px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #eef2f7;
+      text-decoration: none;
+      font-weight: 750;
+      font-size: 14px;
+      margin-bottom: 5px;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,.08);
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background: #1f62c8;
+      border-color: #1f62c8;
+      color: #fff;
+      box-shadow: none;
+    }
+
+    .nav-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 30px;
+      background: transparent;
+      color: currentColor;
+    }
+
+    .nav-icon svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .nav-item.active .nav-icon {
+      background: transparent;
+      color: #dbeafe;
+    }
+
+    .top-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      vertical-align: -3px;
+      margin-right: 7px;
+    }
+
+    .nav-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-lock {
+      margin-left: auto;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.12);
+      color: #d0d5dd;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: rgba(255,255,255,.12);
+      margin: 16px 8px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-weight: 850;
+      color: #aab2c0;
+      padding: 4px 10px 8px;
+    }
+
+    .user-card {
+      margin-top: 32px;
+      padding: 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.10);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: #dbeafe;
+      color: #0057d9;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .avatar::before {
+      content: "JM";
+    }
+
+    .user-card strong {
+      display: block;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .user-card span {
+      display: block;
+      color: #b6c2d2;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .main {
+      grid-area: main;
+      padding: 30px 36px 56px;
+      overflow: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      color: var(--primary);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: .09em;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 36px;
+      line-height: 1.1;
+      letter-spacing: -.045em;
+    }
+
+    .description {
+      color: var(--muted);
+      max-width: 790px;
+      line-height: 1.55;
+      margin: 12px 0 0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      height: 42px;
+      padding: 0 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      color: var(--text);
+      font-weight: 800;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn:hover {
+      background: var(--muted-surface);
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn.primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn.danger {
+      color: var(--red);
+      border-color: #fecdca;
+    }
+
+    .tabs {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 6px;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      height: 42px;
+      padding: 0 15px;
+      border-radius: 11px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .tab:hover {
+      background: var(--muted-surface);
+      color: var(--text);
+    }
+
+    .tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .tab-page {
+      display: none;
+    }
+
+    .tab-page.active {
+      display: block;
+    }
+
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi {
+      padding: 20px;
+      min-height: 124px;
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .kpi-label {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .kpi-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+    }
+
+    .kpi-value {
+      font-size: 32px;
+      letter-spacing: -.05em;
+      font-weight: 900;
+      margin-bottom: 5px;
+    }
+
+    .kpi-note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .kpi-note strong {
+      color: var(--green);
+    }
+
+    .access-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .rule-chain {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .rule-node {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      background: #fff;
+      padding: 13px;
+      min-height: 94px;
+    }
+
+    .rule-node strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
+
+    .rule-node span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .decision-card {
+      border: 1px solid #abefc6;
+      border-radius: 16px;
+      background: linear-gradient(180deg, #ffffff 0%, #f2fff7 100%);
+      padding: 16px;
+      min-height: 100%;
+    }
+
+    .decision-card strong {
+      display: block;
+      font-size: 16px;
+      margin: 10px 0 6px;
+    }
+
+    .decision-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 13px;
+    }
+
+    .resolver-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .resolver-item {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .resolver-item strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .resolver-item span {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(360px, .8fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stack {
+      display: grid;
+      gap: 18px;
+    }
+
+    .panel-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+    }
+
+    .panel-subtitle {
+      color: var(--muted);
+      margin: 4px 0 0;
+      font-size: 13px;
+    }
+
+    .panel-body {
+      padding: 18px 20px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .input, .select, .textarea {
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      background: #fff;
+      color: var(--text);
+      outline: 0;
+    }
+
+    .input, .select {
+      height: 42px;
+      padding: 0 12px;
+    }
+
+    .textarea {
+      min-height: 92px;
+      padding: 12px;
+      resize: vertical;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(0,87,217,.1);
+    }
+
+    .table-wrap {
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+      background: #fff;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+    }
+
+    th {
+      text-align: left;
+      padding: 13px 16px;
+      background: #f9fafb;
+      border-bottom: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    tbody tr {
+      transition: background .15s ease;
+    }
+
+    tbody tr:hover {
+      background: #fbfdff;
+    }
+
+    .name {
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .key {
+      color: var(--muted);
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .link {
+      border: 0;
+      background: transparent;
+      color: var(--primary);
+      font-weight: 900;
+      padding: 0;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 24px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .pill.green { background: var(--green-soft); color: var(--green); }
+    .pill.red { background: var(--red-soft); color: var(--red); }
+    .pill.amber { background: var(--amber-soft); color: var(--amber); }
+    .pill.gray { background: #f2f4f7; color: #475467; }
+    .pill.blue { background: var(--primary-soft); color: var(--primary); }
+    .pill.purple { background: var(--purple-soft); color: var(--purple); }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .plan-card {
+      padding: 20px;
+      background: linear-gradient(180deg, #fff 0%, #f9fbff 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      position: relative;
+    }
+
+    .plan-card.featured {
+      border-color: rgba(0,87,217,.28);
+      box-shadow: 0 14px 34px rgba(0,87,217,.09);
+    }
+
+    .plan-title {
+      font-size: 19px;
+      margin: 0 0 4px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+    }
+
+    .price {
+      font-size: 34px;
+      font-weight: 950;
+      letter-spacing: -.06em;
+      margin: 16px 0 2px;
+    }
+
+    .price span {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      color: #344054;
+      font-size: 14px;
+    }
+
+    .check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green-soft);
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .usage-list {
+      display: grid;
+      gap: 16px;
+    }
+
+    .usage-row {
+      display: grid;
+      gap: 8px;
+    }
+
+    .usage-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+    }
+
+    .usage-meta strong {
+      color: var(--text);
+    }
+
+    .usage-meta span {
+      color: var(--muted);
+    }
+
+    .progress {
+      height: 8px;
+      background: #eef2f6;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: var(--primary);
+    }
+
+    .switch {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: #d0d5dd;
+      padding: 3px;
+      display: flex;
+      justify-content: flex-start;
+      transition: .2s ease;
+    }
+
+    .switch.on {
+      justify-content: flex-end;
+      background: var(--primary);
+    }
+
+    .switch span {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 2px rgba(16,24,40,.2);
+    }
+
+    .split-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      min-height: 54px;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .empty-state {
+      border: 1px dashed var(--border-strong);
+      border-radius: 16px;
+      padding: 34px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .empty-state strong {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .matrix {
+      overflow-x: auto;
+    }
+
+    .matrix table {
+      min-width: 940px;
+    }
+
+    .matrix th:first-child, .matrix td:first-child {
+      position: sticky;
+      left: 0;
+      background: #fff;
+      z-index: 2;
+    }
+
+    .matrix th:first-child {
+      background: #f9fafb;
+    }
+
+    .drawer-backdrop, .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16,24,40,.30);
+      z-index: 70;
+      display: none;
+    }
+
+    .drawer-backdrop.show, .modal-backdrop.show {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 480px;
+      max-width: 92vw;
+      background: #fff;
+      z-index: 80;
+      box-shadow: var(--shadow);
+      display: none;
+      flex-direction: column;
+    }
+
+    .drawer.show {
+      display: flex;
+    }
+
+    .drawer-header, .modal-header {
+      padding: 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .drawer-title, .modal-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 950;
+      letter-spacing: -.035em;
+    }
+
+    .drawer-subtitle, .modal-subtitle {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .close {
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 10px;
+      background: #f2f4f7;
+      color: var(--muted);
+      font-weight: 900;
+    }
+
+    .drawer-body {
+      padding: 22px;
+      overflow: auto;
+      display: grid;
+      gap: 18px;
+    }
+
+    .drawer-footer, .modal-footer {
+      margin-top: auto;
+      border-top: 1px solid var(--border);
+      padding: 16px 22px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      background: #f9fafb;
+    }
+
+    .form-group {
+      display: grid;
+      gap: 8px;
+    }
+
+    .label {
+      font-size: 13px;
+      font-weight: 900;
+      color: #344054;
+    }
+
+    .checkbox-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #344054;
+      font-size: 14px;
+    }
+
+    .modal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(980px, 92vw);
+      max-height: 88vh;
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      z-index: 90;
+      display: none;
+      overflow: hidden;
+    }
+
+    .modal.show {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-body {
+      padding: 22px;
+      overflow: auto;
+    }
+
+    .builder {
+      display: grid;
+      grid-template-columns: 230px 1fr 300px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .steps {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .step {
+      padding: 14px 15px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 850;
+      color: var(--muted);
+      background: #fff;
+      cursor: pointer;
+      transition: background .15s ease, color .15s ease;
+    }
+
+    .step:last-child {
+      border-bottom: 0;
+    }
+
+    .step:hover {
+      background: #f8fafc;
+      color: var(--text);
+    }
+
+    .step.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .builder-panel {
+      display: grid;
+      gap: 16px;
+    }
+
+    .builder-stage {
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      background: #f8fbff;
+      padding: 14px;
+    }
+
+    .builder-stage strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .builder-stage span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .preview-card {
+      border: 1px solid rgba(0,87,217,.24);
+      border-radius: 18px;
+      background: linear-gradient(180deg, #ffffff 0%, #f7faff 100%);
+      padding: 20px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 86px;
+      right: 28px;
+      z-index: 120;
+      background: #ecfdf3;
+      color: #05603a;
+      border: 1px solid #abefc6;
+      box-shadow: var(--shadow);
+      padding: 14px 18px;
+      border-radius: 12px;
+      min-width: 300px;
+      display: none;
+      font-weight: 800;
+    }
+
+    .toast.show {
+      display: block;
+      animation: slide .25s ease;
+    }
+
+    @keyframes slide {
+      from { transform: translateY(-8px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @media (max-width: 1180px) {
+      .kpis { grid-template-columns: repeat(2, 1fr); }
+      .grid { grid-template-columns: 1fr; }
+      .builder { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 860px) {
+      .app {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "topbar"
+          "main";
+      }
+
+      .sidebar { display: none; }
+      .brand { width: auto; }
+      .brand div:last-child { display: none; }
+      .search { width: 100%; }
+      .main { padding: 22px 18px 44px; }
+      .header { flex-direction: column; }
+      .kpis { grid-template-columns: 1fr; }
+      .plan-grid { grid-template-columns: 1fr; }
+      .modal { width: 94vw; }
+    }
+
+    /* =========================================================
+       FIXED SAAS APP SHELL OVERRIDES
+       - Body no longer scrolls
+       - Main content owns scroll
+       - Topbar no longer covers cards
+       - Sidebar and right rail behave correctly
+       ========================================================= */
+
+    html,
+    body {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      margin: 0;
+    }
+
+    .app {
+      height: 100vh;
+      min-height: 0;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+      grid-template-rows: var(--topbar-height) minmax(0, 1fr);
+      grid-template-areas:
+        "topbar topbar"
+        "sidebar main";
+    }
+
+    .topbar {
+      position: relative;
+      top: auto;
+      z-index: 40;
+      flex-shrink: 0;
+      box-shadow: 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .sidebar {
+      height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sidebar .user-card {
+      margin-top: auto;
+    }
+
+    .main {
+      height: 100%;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 32px 36px 56px;
+      scroll-behavior: smooth;
+    }
+
+    .main-inner {
+      width: 100%;
+      max-width: 1480px;
+      margin: 0 auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    .kpis {
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 400px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .right-rail {
+      position: sticky;
+      top: 20px;
+      display: grid;
+      gap: 18px;
+      min-width: 0;
+      align-self: start;
+    }
+
+    .card,
+    .plan-card,
+    .panel-body,
+    .stack {
+      min-width: 0;
+    }
+
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    table {
+      width: 100%;
+    }
+
+    .feature-table {
+      min-width: 980px;
+    }
+
+    .feature-table th:nth-child(1),
+    .feature-table td:nth-child(1) {
+      min-width: 190px;
+    }
+
+    .feature-table th:nth-child(2),
+    .feature-table td:nth-child(2) {
+      min-width: 110px;
+    }
+
+    .feature-table th:nth-child(3),
+    .feature-table td:nth-child(3) {
+      min-width: 130px;
+    }
+
+    .feature-table th:nth-child(4),
+    .feature-table td:nth-child(4) {
+      min-width: 120px;
+    }
+
+    .feature-table th:nth-child(5),
+    .feature-table td:nth-child(5) {
+      min-width: 140px;
+    }
+
+    .feature-table th:nth-child(6),
+    .feature-table td:nth-child(6) {
+      min-width: 130px;
+    }
+
+    .feature-table th:nth-child(7),
+    .feature-table td:nth-child(7) {
+      min-width: 100px;
+      text-align: right;
+    }
+
+    .feature-table td:nth-child(7) .link {
+      white-space: nowrap;
+    }
+
+    .panel-header {
+      min-height: 72px;
+    }
+
+    .tabs {
+      max-width: 100%;
+    }
+
+    .price {
+      line-height: 1.05;
+    }
+
+    .drawer {
+      top: 0;
+      right: 0;
+      height: 100vh;
+    }
+
+    .modal {
+      max-height: min(88vh, 900px);
+    }
+
+    @media (max-width: 1280px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .right-rail {
+        position: static;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .access-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 1040px) {
+      .kpis {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .header {
+        flex-direction: column;
+      }
+
+      .actions {
+        justify-content: flex-start;
+      }
+
+      .rule-chain,
+      .resolver-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      html,
+      body {
+        overflow: auto;
+      }
+
+      .app {
+        height: auto;
+        min-height: 100vh;
+        grid-template-columns: 1fr;
+        grid-template-rows: var(--topbar-height) auto;
+        grid-template-areas:
+          "topbar"
+          "main";
+      }
+
+      .main {
+        height: auto;
+        min-height: calc(100vh - var(--topbar-height));
+        overflow: visible;
+        padding: 22px 18px 44px;
+      }
+
+      .right-rail {
+        grid-template-columns: 1fr;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">S</div>
+        <div>
+          <strong>Swiftacare</strong>
+          <span>Platform Admin</span>
+        </div>
+      </div>
+
+      <div class="search">
+        <span>⌕</span>
+        <input id="globalSearch" placeholder="Search E-Referral, Client, Organization and more..." />
+      </div>
+
+      <div class="top-actions">
+        <button class="top-icon" data-lucide-icon="bell" onclick="showToast('Notifications opened')" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M13.7 21a2 2 0 0 1-3.4 0"></path></svg></button>
+        <button class="top-icon" data-lucide-icon="settings" onclick="showToast('Settings opened')" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 1 1 7.1 4l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 1 1 20 7.1l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.8.8Z"></path></svg></button>
+        <button class="btn primary" onclick="openPackageBuilder()"><svg viewBox="0 0 24 24"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>Create New</button>
+      </div>
+    </header>
+
+    <aside class="sidebar">
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="layout-dashboard"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></span><span class="nav-text">Dashboard</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="list-checks"><svg viewBox="0 0 24 24"><path d="M9 6h12"></path><path d="M9 12h12"></path><path d="M9 18h12"></path><path d="m3 6 1 1 2-2"></path><path d="m3 12 1 1 2-2"></path><path d="m3 18 1 1 2-2"></path></svg></span><span class="nav-text">Tasks</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="send"><svg viewBox="0 0 24 24"><path d="M22 2 11 13"></path><path d="m22 2-7 20-4-9-9-4 20-7Z"></path></svg></span><span class="nav-text">E-Referral</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="folder-kanban"><svg viewBox="0 0 24 24"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"></path><path d="M8 12h8"></path><path d="M8 16h5"></path></svg></span><span class="nav-text">Cases</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="users"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"></path><circle cx="9.5" cy="7" r="4"></circle><path d="M17 11l2 2 4-4"></path></svg></span><span class="nav-text">Clients</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="contact"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"></path><path d="m4 8 8 6 8-6"></path></svg></span><span class="nav-text">Contacts</span></a>
+      <a class="nav-item" href="#" onclick="openLockedFeature(event, 'Communications')"><span class="nav-icon" data-lucide-icon="messages-square"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v8Z"></path><path d="M8 9h8"></path><path d="M8 13h5"></path></svg></span><span class="nav-text">Communications</span><span class="nav-lock">Locked</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="file-chart-column"><svg viewBox="0 0 24 24"><path d="M4 19.5V4a2 2 0 0 1 2-2h11l3 3v14.5a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 19.5Z"></path><path d="M14 2v5h5"></path><path d="M8 13h8"></path><path d="M8 17h5"></path></svg></span><span class="nav-text">Reports</span></a>
+
+      <div class="nav-divider"></div>
+      <div class="nav-label">Administration</div>
+
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="settings"><svg viewBox="0 0 24 24"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.6-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1A2 2 0 1 1 7.1 4l.1.1a1.7 1.7 0 0 0 1.9.3h.1a1.7 1.7 0 0 0 1-1.6V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.6h.1a1.7 1.7 0 0 0 1.9-.3l.1-.1A2 2 0 1 1 20 7.1l-.1.1a1.7 1.7 0 0 0-.3 1.9v.1a1.7 1.7 0 0 0 1.6 1h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.8.8Z"></path></svg></span><span class="nav-text">Settings</span></a>
+      <a class="nav-item active" href="#"><span class="nav-icon" data-lucide-icon="sliders-horizontal"><svg viewBox="0 0 24 24"><path d="M4 21V9"></path><path d="M12 21V3"></path><path d="M20 21v-7"></path><path d="M2 9h4"></path><path d="M10 3h4"></path><path d="M18 14h4"></path></svg></span><span class="nav-text">Commerce Centre</span></a>
+      <a class="nav-item" href="#"><span class="nav-icon" data-lucide-icon="circle-help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 1 1 5.8 1c-.4.8-1.1 1.2-1.8 1.7-.7.5-1.1 1-1.1 2.3"></path><path d="M12 17h.01"></path></svg></span><span class="nav-text">Help</span></a>
+
+      <div class="user-card">
+        <div class="avatar"></div>
+        <div>
+          <strong>James Madison</strong>
+          <span>UMadison Memorial</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="main-inner">
+      <section class="header">
+        <div>
+          <div class="eyebrow">Super Admin</div>
+          <h1>Commerce Centre</h1>
+          <p class="description">
+            Manage Swiftacare features, packages, add-ons, subscriptions, entitlements, rollouts,
+            and the access resolver that gates every module before users can open it.
+          </p>
+        </div>
+
+        <div class="actions">
+          <button class="btn" onclick="setTab('matrix')">View Matrix</button>
+          <button class="btn" onclick="openAddonBuilder()">Create Add-on</button>
+          <button class="btn primary" onclick="openPackageBuilder()">Create Package</button>
+        </div>
+      </section>
+
+      <nav class="tabs">
+        <button class="tab active" data-tab="overview" onclick="setTab('overview')">Overview</button>
+        <button class="tab" data-tab="features" onclick="setTab('features')">Features</button>
+        <button class="tab" data-tab="packages" onclick="setTab('packages')">Packages</button>
+        <button class="tab" data-tab="addons" onclick="setTab('addons')">Add-ons</button>
+        <button class="tab" data-tab="subscriptions" onclick="setTab('subscriptions')">Subscriptions</button>
+        <button class="tab" data-tab="entitlements" onclick="setTab('entitlements')">Entitlements</button>
+        <button class="tab" data-tab="matrix" onclick="setTab('matrix')">Feature Matrix</button>
+        <button class="tab" data-tab="audit" onclick="setTab('audit')">Audit Logs</button>
+      </nav>
+
+      <section id="overview" class="tab-page active">
+        <section class="access-strip">
+          <div class="card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Access Resolver</h2>
+                <p class="panel-subtitle">Every Swiftacare feature is checked through the same commercial gate before it appears in navigation, APIs, and workflows.</p>
+              </div>
+              <span class="pill green"><span class="dot"></span>Enforced</span>
+            </div>
+            <div class="panel-body">
+              <div class="rule-chain">
+                <div class="rule-node">
+                  <strong>1. Feature flag</strong>
+                  <span>Global lifecycle, beta status, dependencies, and emergency kill switch.</span>
+                </div>
+                <div class="rule-node">
+                  <strong>2. Package</strong>
+                  <span>Plan includes or excludes the feature for solo, clinic, or enterprise.</span>
+                </div>
+                <div class="rule-node">
+                  <strong>3. Subscription</strong>
+                  <span>Customer plan, trial, payment status, renewal, and cancellation state.</span>
+                </div>
+                <div class="rule-node">
+                  <strong>4. Add-ons</strong>
+                  <span>Optional packs unlock extra modules, usage, seats, storage, or support.</span>
+                </div>
+                <div class="rule-node">
+                  <strong>5. Overrides</strong>
+                  <span>Manual grant, block, pilot access, limit increase, or temporary exception.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="decision-card">
+            <span class="pill blue">Example Decision</span>
+            <strong>Communications is locked</strong>
+            <p>Clinic Starter does not include Communications. The user sees an upgrade path to Clinic Growth or a Communications Pack add-on instead of silent failure.</p>
+            <button class="btn primary" style="width:100%;margin-top:16px;" onclick="openLockedFeature(event, 'Communications')">Open Locked Feature Flow</button>
+          </aside>
+        </section>
+
+        <div class="kpis">
+          <article class="card kpi">
+            <div class="kpi-top"><div class="kpi-label">Gated Features</div><div class="kpi-icon">F</div></div>
+            <div class="kpi-value">42</div>
+            <div class="kpi-note"><strong>100%</strong> package-aware</div>
+          </article>
+
+          <article class="card kpi">
+            <div class="kpi-top"><div class="kpi-label">Published Packages</div><div class="kpi-icon">P</div></div>
+            <div class="kpi-value">7</div>
+            <div class="kpi-note">Solo, clinic and enterprise</div>
+          </article>
+
+          <article class="card kpi">
+            <div class="kpi-top"><div class="kpi-label">Paid Unlocks</div><div class="kpi-icon">＋</div></div>
+            <div class="kpi-value">12</div>
+            <div class="kpi-note">Feature, usage, seat and support</div>
+          </article>
+
+          <article class="card kpi">
+            <div class="kpi-top"><div class="kpi-label">Manual Overrides</div><div class="kpi-icon">↯</div></div>
+            <div class="kpi-value">18</div>
+            <div class="kpi-note">4 expiring in next 30 days</div>
+          </article>
+        </div>
+
+        <div class="grid">
+          <div class="stack">
+            <section class="card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Feature Registry</h2>
+                  <p class="panel-subtitle">Each feature shows the package, subscription, add-on, and override path that can unlock it.</p>
+                </div>
+                <button class="btn primary" onclick="openFeatureDrawer('New Feature', 'feature.new')">New Feature</button>
+              </div>
+              <div class="panel-body">
+                <div class="toolbar">
+                  <input class="input" id="featureSearch" placeholder="Search features..." oninput="filterTable('featuresTable', this.value)" />
+                  <select class="select" onchange="filterTable('featuresTable', this.value)">
+                    <option value="">All modules</option>
+                    <option>Referrals</option>
+                    <option>Messaging</option>
+                    <option>Telehealth</option>
+                    <option>Platform</option>
+                  </select>
+                </div>
+                <div class="table-wrap">
+                  <table id="featuresTable" class="feature-table">
+                    <thead>
+                      <tr>
+                        <th>Feature</th>
+                        <th>Module</th>
+                        <th>Audience</th>
+                        <th>Status</th>
+                        <th>Access Source</th>
+                        <th>Resolver Result</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><div class="name">E-Referral</div><div class="key">ereferral.core</div></td>
+                        <td>Referrals</td>
+                        <td class="muted">Organizations</td>
+                        <td><span class="pill green"><span class="dot"></span>Enabled</span></td>
+                        <td>Clinic Starter+</td>
+                        <td><span class="pill green">Allowed by plan</span></td>
+                        <td><button class="link" onclick="openFeatureDrawer('E-Referral', 'ereferral.core')">Configure</button></td>
+                      </tr>
+                      <tr>
+                        <td><div class="name">Cases</div><div class="key">cases.core</div></td>
+                        <td>Case Mgmt</td>
+                        <td class="muted">Organizations</td>
+                        <td><span class="pill green"><span class="dot"></span>Enabled</span></td>
+                        <td>Clinic Starter+</td>
+                        <td><span class="pill green">Allowed by plan</span></td>
+                        <td><button class="link" onclick="openFeatureDrawer('Cases', 'cases.core')">Configure</button></td>
+                      </tr>
+                      <tr>
+                        <td><div class="name">Communications</div><div class="key">communications.core</div></td>
+                        <td>Messaging</td>
+                        <td class="muted">Solo + Orgs</td>
+                        <td><span class="pill amber"><span class="dot"></span>Packaged</span></td>
+                        <td>Growth or add-on</td>
+                        <td><span class="pill amber">Locked on Starter</span></td>
+                        <td><button class="link" onclick="openFeatureDrawer('Communications', 'communications.core')">Configure</button></td>
+                      </tr>
+                      <tr>
+                        <td><div class="name">Telehealth Video</div><div class="key">telehealth.video</div></td>
+                        <td>Telehealth</td>
+                        <td class="muted">Solo + Orgs</td>
+                        <td><span class="pill purple"><span class="dot"></span>Beta</span></td>
+                        <td>Add-on or pilot</td>
+                        <td><span class="pill purple">Override active</span></td>
+                        <td><button class="link" onclick="openFeatureDrawer('Telehealth Video', 'telehealth.video')">Configure</button></td>
+                      </tr>
+                      <tr>
+                        <td><div class="name">API Access</div><div class="key">platform.api_access</div></td>
+                        <td>Platform</td>
+                        <td class="muted">Enterprise</td>
+                        <td><span class="pill gray"><span class="dot"></span>Disabled</span></td>
+                        <td>Enterprise only</td>
+                        <td><span class="pill gray">Blocked</span></td>
+                        <td><button class="link" onclick="openFeatureDrawer('API Access', 'platform.api_access')">Configure</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Recent Platform Changes</h2>
+                  <p class="panel-subtitle">Every pricing, entitlement, and feature change should be audit-ready.</p>
+                </div>
+                <button class="btn" onclick="setTab('audit')">View Audit Logs</button>
+              </div>
+              <div class="panel-body">
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Event</th>
+                        <th>Actor</th>
+                        <th>Time</th>
+                      </tr>
+                    </thead>
+                    <tbody id="auditPreview">
+                      <tr>
+                        <td>Telehealth Pack enabled for Clinic Growth</td>
+                        <td>Tiberius</td>
+                        <td>5 minutes ago</td>
+                      </tr>
+                      <tr>
+                        <td>Advanced Reports added to Enterprise</td>
+                        <td>Tiberius</td>
+                        <td>21 minutes ago</td>
+                      </tr>
+                      <tr>
+                        <td>SMS Bundle 1,000 created</td>
+                        <td>Tiberius</td>
+                        <td>1 hour ago</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="right-rail">
+            <section class="card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Featured Package</h2>
+                  <p class="panel-subtitle">Click Edit Package to walk through the package builder.</p>
+                </div>
+                <span class="pill green">Active</span>
+              </div>
+              <div class="panel-body">
+                <div class="plan-card featured">
+                  <h3 class="plan-title">Clinic Growth</h3>
+                  <p class="muted">For growing healthcare organizations</p>
+                  <div class="price">$249 <span>/ month</span></div>
+                  <ul class="feature-list">
+                    <li><span class="check">✓</span>E-Referral and cases</li>
+                    <li><span class="check">✓</span>5,000 clients</li>
+                    <li><span class="check">✓</span>100 active forms</li>
+                    <li><span class="check">✓</span>Advanced communications</li>
+                    <li><span class="check">✓</span>25 team members</li>
+                  </ul>
+                  <button class="btn primary" style="width:100%;margin-top:20px;" onclick="openPackageBuilder()">Edit Package</button>
+                </div>
+              </div>
+            </section>
+
+            <section class="card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Usage Health</h2>
+                  <p class="panel-subtitle">Click a subscription to see this at customer level.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="usage-list">
+                  <div class="usage-row">
+                    <div class="usage-meta"><strong>Clients</strong><span>3,420 / 5,000</span></div>
+                    <div class="progress"><div class="progress-fill" style="width:68%"></div></div>
+                  </div>
+                  <div class="usage-row">
+                    <div class="usage-meta"><strong>Active Cases</strong><span>180 / 250</span></div>
+                    <div class="progress"><div class="progress-fill" style="width:72%"></div></div>
+                  </div>
+                  <div class="usage-row">
+                    <div class="usage-meta"><strong>SMS Credits</strong><span>730 / 1,000</span></div>
+                    <div class="progress"><div class="progress-fill" style="width:73%"></div></div>
+                  </div>
+                  <div class="usage-row">
+                    <div class="usage-meta"><strong>Team Members</strong><span>21 / 25</span></div>
+                    <div class="progress"><div class="progress-fill" style="width:84%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="features" class="tab-page">
+        <div class="grid">
+          <section class="card">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Features</h2>
+                <p class="panel-subtitle">Every Swiftacare module is globally controlled, package-aware, subscription-aware, and backend-enforced.</p>
+              </div>
+              <button class="btn primary" onclick="openFeatureDrawer('New Feature', 'feature.new')">New Feature</button>
+            </div>
+            <div class="panel-body">
+              <div class="toolbar">
+                <input class="input" placeholder="Search gated features..." oninput="filterTable('featureGateTable', this.value)" />
+                <select class="select" onchange="filterTable('featureGateTable', this.value)">
+                  <option value="">All gates</option>
+                  <option>Package</option>
+                  <option>Add-on</option>
+                  <option>Override</option>
+                  <option>Blocked</option>
+                </select>
+              </div>
+              <div class="table-wrap">
+                <table id="featureGateTable" class="feature-table">
+                  <thead>
+                    <tr>
+                      <th>Feature</th>
+                      <th>Flag State</th>
+                      <th>Required Package</th>
+                      <th>Subscription Rule</th>
+                      <th>Add-on</th>
+                      <th>Override</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><div class="name">E-Referral</div><div class="key">ereferral.core</div></td>
+                      <td><span class="pill green">On</span></td>
+                      <td>Clinic Starter+</td>
+                      <td>Active or trial</td>
+                      <td>Not required</td>
+                      <td>Can block</td>
+                      <td><button class="link" onclick="openFeatureDrawer('E-Referral', 'ereferral.core')">Configure</button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="name">Communications</div><div class="key">communications.core</div></td>
+                      <td><span class="pill green">On</span></td>
+                      <td>Clinic Growth+</td>
+                      <td>Active only</td>
+                      <td>Communications Pack</td>
+                      <td>Can grant or block</td>
+                      <td><button class="link" onclick="openLockedFeature(event, 'Communications')">Test Gate</button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="name">Telehealth Video</div><div class="key">telehealth.video</div></td>
+                      <td><span class="pill purple">Beta</span></td>
+                      <td>Any paid plan</td>
+                      <td>Paid and verified</td>
+                      <td>Telehealth Pack</td>
+                      <td>Pilot grant until Aug 31</td>
+                      <td><button class="link" onclick="openFeatureDrawer('Telehealth Video', 'telehealth.video')">Configure</button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="name">Advanced Reports</div><div class="key">reports.advanced</div></td>
+                      <td><span class="pill green">On</span></td>
+                      <td>Enterprise</td>
+                      <td>Active only</td>
+                      <td>Analytics Pack</td>
+                      <td>Can grant for pilots</td>
+                      <td><button class="link" onclick="openFeatureDrawer('Advanced Reports', 'reports.advanced')">Configure</button></td>
+                    </tr>
+                    <tr>
+                      <td><div class="name">API Access</div><div class="key">platform.api_access</div></td>
+                      <td><span class="pill gray">Off</span></td>
+                      <td>Enterprise</td>
+                      <td>Contract active</td>
+                      <td>Not sellable</td>
+                      <td>Cannot bypass kill switch</td>
+                      <td><button class="link" onclick="openFeatureDrawer('API Access', 'platform.api_access')">Configure</button></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <aside class="right-rail">
+            <section class="card">
+              <div class="panel-header">
+                <div>
+                  <h2 class="panel-title">Precedence Rules</h2>
+                  <p class="panel-subtitle">This makes the feature flags commercially safe.</p>
+                </div>
+              </div>
+              <div class="panel-body">
+                <div class="resolver-grid">
+                  <div class="resolver-item"><strong>Kill switch wins</strong><span>If globally disabled, no package, add-on, or override can open it.</span></div>
+                  <div class="resolver-item"><strong>Subscription must be valid</strong><span>Expired, cancelled, failed-payment, and suspended accounts are blocked.</span></div>
+                  <div class="resolver-item"><strong>Package grants base access</strong><span>Plans define the default commercial surface for each customer type.</span></div>
+                  <div class="resolver-item"><strong>Add-ons expand access</strong><span>Paid packs can unlock features without changing the base plan.</span></div>
+                  <div class="resolver-item"><strong>Overrides are explicit</strong><span>Admins can grant, block, extend, or cap access with audit evidence.</span></div>
+                  <div class="resolver-item"><strong>Backend enforces it</strong><span>Navigation is only presentation; APIs must check the same resolver.</span></div>
+                </div>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="packages" class="tab-page">
+        <section class="card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Packages</h2>
+              <p class="panel-subtitle">Create plans for solo providers, organizations and enterprise customers.</p>
+            </div>
+            <button class="btn primary" onclick="openPackageBuilder()">Create Package</button>
+          </div>
+          <div class="panel-body">
+            <div class="plan-grid">
+              <article class="plan-card">
+                <h3 class="plan-title">Solo Starter</h3>
+                <p class="muted">For independent providers starting out</p>
+                <div class="price">$19 <span>/ month</span></div>
+                <ul class="feature-list">
+                  <li><span class="check">✓</span>Dashboard and contacts</li>
+                  <li><span class="check">✓</span>100 clients</li>
+                  <li><span class="pill gray">Locked</span> E-Referral, communications, API</li>
+                </ul>
+                <button class="btn" onclick="openPackageBuilder('Solo Starter')" style="width:100%;margin-top:16px;">Edit</button>
+              </article>
+
+              <article class="plan-card featured">
+                <span class="pill blue">Popular</span>
+                <h3 class="plan-title" style="margin-top:14px;">Clinic Growth</h3>
+                <p class="muted">For growing healthcare organizations</p>
+                <div class="price">$249 <span>/ month</span></div>
+                <ul class="feature-list">
+                  <li><span class="check">✓</span>E-Referral, cases, communications</li>
+                  <li><span class="check">✓</span>5,000 clients and 25 seats</li>
+                  <li><span class="pill blue">Add-on</span> Telehealth and analytics</li>
+                </ul>
+                <button class="btn primary" onclick="openPackageBuilder('Clinic Growth')" style="width:100%;margin-top:16px;">Edit</button>
+              </article>
+
+              <article class="plan-card">
+                <h3 class="plan-title">Enterprise</h3>
+                <p class="muted">Custom controls, SSO and advanced governance</p>
+                <div class="price">Custom</div>
+                <ul class="feature-list">
+                  <li><span class="check">✓</span>All clinic modules</li>
+                  <li><span class="check">✓</span>SSO, API access, governance</li>
+                  <li><span class="check">✓</span>Custom limits and contracts</li>
+                </ul>
+                <button class="btn" onclick="openPackageBuilder('Enterprise')" style="width:100%;margin-top:16px;">Edit</button>
+              </article>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="addons" class="tab-page">
+        <section class="card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Add-ons</h2>
+              <p class="panel-subtitle">Sell optional feature packs, usage bundles, seats, storage and support.</p>
+            </div>
+            <button class="btn primary" onclick="openAddonBuilder()">Create Add-on</button>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Add-on</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Unlocks</th>
+                    <th>Applies To</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="name">Telehealth Pack</div><div class="key">addon.telehealth_pack</div></td>
+                    <td>Feature</td>
+                    <td>$30/mo</td>
+                    <td>telehealth.video</td>
+                    <td>Solo + Org</td>
+                    <td><span class="pill green">Active</span></td>
+                    <td><button class="link" onclick="openAddonBuilder('Telehealth Pack')">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name">SMS Bundle 1,000</div><div class="key">addon.sms_1000</div></td>
+                    <td>Usage</td>
+                    <td>$10/mo</td>
+                    <td>+1,000 SMS credits</td>
+                    <td>Solo + Org</td>
+                    <td><span class="pill green">Active</span></td>
+                    <td><button class="link" onclick="openAddonBuilder('SMS Bundle 1,000')">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name">Advanced Analytics</div><div class="key">addon.advanced_analytics</div></td>
+                    <td>Feature</td>
+                    <td>$49/mo</td>
+                    <td>reports.advanced</td>
+                    <td>Organization</td>
+                    <td><span class="pill green">Active</span></td>
+                    <td><button class="link" onclick="openAddonBuilder('Advanced Analytics')">Edit</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="subscriptions" class="tab-page">
+        <section class="card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Subscriptions</h2>
+              <p class="panel-subtitle">Click a row to see customer plan, add-ons, usage, invoices and overrides.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Type</th>
+                    <th>Plan</th>
+                    <th>Add-ons</th>
+                    <th>Status</th>
+                    <th>Gate Result</th>
+                    <th>Usage</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><div class="name">UMadison Memorial</div><div class="key">Organization</div></td>
+                    <td>Org</td>
+                    <td>Clinic Growth</td>
+                    <td>SMS, Reports</td>
+                    <td><span class="pill green">Active</span></td>
+                    <td><span class="pill green">Most features open</span></td>
+                    <td>73%</td>
+                    <td><button class="link" onclick="openSubscriptionDrawer('UMadison Memorial')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name">Dr. James Madison</div><div class="key">Solo Provider</div></td>
+                    <td>Solo</td>
+                    <td>Solo Pro</td>
+                    <td>Telehealth</td>
+                    <td><span class="pill green">Active</span></td>
+                    <td><span class="pill purple">Add-on unlock</span></td>
+                    <td>41%</td>
+                    <td><button class="link" onclick="openSubscriptionDrawer('Dr. James Madison')">View</button></td>
+                  </tr>
+                  <tr>
+                    <td><div class="name">Hope Wellness</div><div class="key">Organization</div></td>
+                    <td>Org</td>
+                    <td>Clinic Starter</td>
+                    <td>None</td>
+                    <td><span class="pill amber">Trial</span></td>
+                    <td><span class="pill amber">Core only</span></td>
+                    <td>26%</td>
+                    <td><button class="link" onclick="openSubscriptionDrawer('Hope Wellness')">View</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="entitlements" class="tab-page">
+        <section class="card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Entitlements & Overrides</h2>
+              <p class="panel-subtitle">Grant, block, extend or limit access outside normal package rules.</p>
+            </div>
+            <button class="btn primary" onclick="openEntitlementDrawer()">Grant Access</button>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Target</th>
+                    <th>Type</th>
+                    <th>Access</th>
+                    <th>Reason</th>
+                    <th>Precedence</th>
+                    <th>Expires</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>UMadison Memorial</td>
+                    <td>Org</td>
+                    <td>Telehealth Enabled</td>
+                    <td>Pilot customer</td>
+                    <td>Grant after package check</td>
+                    <td>Aug 31</td>
+                    <td><button class="link" onclick="openEntitlementDrawer()">Edit</button></td>
+                  </tr>
+                  <tr>
+                    <td>Dr. James Madison</td>
+                    <td>User</td>
+                    <td>SMS +500/month</td>
+                    <td>Support comp</td>
+                    <td>Limit increase</td>
+                    <td>Jul 15</td>
+                    <td><button class="link" onclick="openEntitlementDrawer()">Edit</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="matrix" class="tab-page">
+        <section class="card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Feature Matrix</h2>
+              <p class="panel-subtitle">Compare exactly which package or subscription path gates each Swiftacare feature.</p>
+            </div>
+            <button class="btn" onclick="showToast('Matrix exported')">Export Matrix</button>
+          </div>
+          <div class="panel-body matrix">
+            <table>
+              <thead>
+                <tr>
+                  <th>Feature</th>
+                  <th>Solo Starter</th>
+                  <th>Solo Pro</th>
+                  <th>Clinic Starter</th>
+                  <th>Clinic Growth</th>
+                  <th>Enterprise</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Dashboard</strong></td><td>Included</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
+                <tr><td><strong>E-Referral</strong></td><td>Locked</td><td>Included</td><td>Included</td><td>Included</td><td>Included</td></tr>
+                <tr><td><strong>Clients</strong></td><td>100</td><td>500</td><td>1,000</td><td>5,000</td><td>Custom</td></tr>
+                <tr><td><strong>Forms Builder</strong></td><td>Locked</td><td>5 forms</td><td>10 forms</td><td>100 forms</td><td>Custom</td></tr>
+                <tr><td><strong>Telehealth</strong></td><td>Add-on</td><td>Add-on</td><td>Add-on</td><td>Add-on</td><td>Custom</td></tr>
+                <tr><td><strong>Advanced Reports</strong></td><td>Locked</td><td>Locked</td><td>Locked</td><td>Add-on</td><td>Included</td></tr>
+                <tr><td><strong>API Access</strong></td><td>Locked</td><td>Locked</td><td>Locked</td><td>Locked</td><td>Contract</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+
+      <section id="audit" class="tab-page">
+        <section class="card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Audit Logs</h2>
+              <p class="panel-subtitle">Required for safe governance and future SOC 2 evidence.</p>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Old Value</th>
+                    <th>New Value</th>
+                    <th>Actor</th>
+                    <th>Time</th>
+                  </tr>
+                </thead>
+                <tbody id="auditTable">
+                  <tr>
+                    <td>Feature configured: Telehealth Video</td>
+                    <td>Beta off</td>
+                    <td>Beta enabled</td>
+                    <td>Tiberius</td>
+                    <td>Now</td>
+                  </tr>
+                  <tr>
+                    <td>Package updated: Clinic Growth</td>
+                    <td>SMS 500</td>
+                    <td>SMS 1,000</td>
+                    <td>Tiberius</td>
+                    <td>21 minutes ago</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast">Saved successfully</div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+
+  <aside id="drawer" class="drawer">
+    <div class="drawer-header">
+      <div>
+        <h2 id="drawerTitle" class="drawer-title">Configure Feature</h2>
+        <p id="drawerSubtitle" class="drawer-subtitle">telehealth.video</p>
+      </div>
+      <button class="close" onclick="closeDrawer()">×</button>
+    </div>
+    <div id="drawerBody" class="drawer-body"></div>
+    <div id="drawerFooter" class="drawer-footer"></div>
+  </aside>
+
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeModal()"></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+
+  <section id="packageModal" class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title">Package Builder</h2>
+        <p class="modal-subtitle">Build a Swiftacare plan using pricing, features, limits and add-ons.</p>
+      </div>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="builder">
+        <div class="steps">
+          <div class="step active" onclick="setBuilderStep('package', 0)">1. Identity</div>
+          <div class="step" onclick="setBuilderStep('package', 1)">2. Pricing</div>
+          <div class="step" onclick="setBuilderStep('package', 2)">3. Features</div>
+          <div class="step" onclick="setBuilderStep('package', 3)">4. Limits</div>
+          <div class="step" onclick="setBuilderStep('package', 4)">5. Add-ons</div>
+          <div class="step" onclick="setBuilderStep('package', 5)">6. Review</div>
+        </div>
+
+        <div class="builder-panel">
+          <div class="builder-stage">
+            <strong id="packageStageTitle">Identity</strong>
+            <span id="packageStageCopy">Name the plan and decide which customer segment it serves before pricing and feature gates are applied.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Package name</label>
+            <input class="input" id="packageName" value="Clinic Growth" oninput="syncPackagePreview()" />
+          </div>
+
+          <div class="form-group">
+            <label class="label">Audience</label>
+            <select class="select">
+              <option>Organization</option>
+              <option>Solo Provider</option>
+              <option>Enterprise</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Monthly price</label>
+            <input class="input" id="packagePrice" value="249" oninput="syncPackagePreview()" />
+          </div>
+
+          <div class="form-group">
+            <label class="label">Included features</label>
+            <label class="check-row"><input type="checkbox" checked /> E-Referral</label>
+            <label class="check-row"><input type="checkbox" checked /> Cases</label>
+            <label class="check-row"><input type="checkbox" checked /> Clients</label>
+            <label class="check-row"><input type="checkbox" checked /> Forms Builder</label>
+            <label class="check-row"><input type="checkbox" /> Telehealth Included</label>
+            <label class="check-row"><input type="checkbox" /> API Access</label>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <span class="pill blue">Live Preview</span>
+          <h3 id="packagePreviewName" class="plan-title" style="margin-top:16px;">Clinic Growth</h3>
+          <p class="muted">Customer-facing package card</p>
+          <div class="price">$<span id="packagePreviewPrice" style="font-size:34px;color:var(--text);font-weight:950;">249</span> <span>/ month</span></div>
+          <ul class="feature-list">
+            <li><span class="check">✓</span>E-Referral and cases</li>
+            <li><span class="check">✓</span>Clients and contacts</li>
+            <li><span class="check">✓</span>Forms Builder</li>
+            <li><span class="check">✓</span>Reports</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn" onclick="showToast('Package saved as draft')">Save Draft</button>
+      <button class="btn primary" onclick="publishPackage()">Publish Package</button>
+    </div>
+  </section>
+
+  <section id="addonModal" class="modal">
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title">Add-on Builder</h2>
+        <p class="modal-subtitle">Define what an add-on unlocks and how it is billed.</p>
+      </div>
+      <button class="close" onclick="closeModal()">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="builder">
+        <div class="steps">
+          <div class="step active" onclick="setBuilderStep('addon', 0)">1. Details</div>
+          <div class="step" onclick="setBuilderStep('addon', 1)">2. Pricing</div>
+          <div class="step" onclick="setBuilderStep('addon', 2)">3. Unlocks</div>
+          <div class="step" onclick="setBuilderStep('addon', 3)">4. Availability</div>
+          <div class="step" onclick="setBuilderStep('addon', 4)">5. Review</div>
+        </div>
+
+        <div class="builder-panel">
+          <div class="builder-stage">
+            <strong id="addonStageTitle">Details</strong>
+            <span id="addonStageCopy">Define the add-on name and type before assigning the feature, usage, seat, or support unlocks.</span>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Add-on name</label>
+            <input class="input" id="addonName" value="Telehealth Pack" oninput="syncAddonPreview()" />
+          </div>
+
+          <div class="form-group">
+            <label class="label">Type</label>
+            <select class="select">
+              <option>Feature Add-on</option>
+              <option>Usage Add-on</option>
+              <option>Seat Add-on</option>
+              <option>Support Add-on</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Monthly price</label>
+            <input class="input" id="addonPrice" value="30" oninput="syncAddonPreview()" />
+          </div>
+
+          <div class="form-group">
+            <label class="label">Unlocks</label>
+            <label class="check-row"><input type="checkbox" checked /> telehealth.video</label>
+            <label class="check-row"><input type="checkbox" checked /> 500 video minutes / month</label>
+            <label class="check-row"><input type="checkbox" /> Visit recording</label>
+            <label class="check-row"><input type="checkbox" /> Patient waiting room</label>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <span class="pill blue">Live Preview</span>
+          <h3 id="addonPreviewName" class="plan-title" style="margin-top:16px;">Telehealth Pack</h3>
+          <p class="muted">Optional subscription add-on</p>
+          <div class="price">$<span id="addonPreviewPrice" style="font-size:34px;color:var(--text);font-weight:950;">30</span> <span>/ month</span></div>
+          <ul class="feature-list">
+            <li><span class="check">✓</span>Video consultations</li>
+            <li><span class="check">✓</span>500 video minutes/month</li>
+            <li><span class="check">✓</span>Patient join links</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn" onclick="closeModal()">Cancel</button>
+      <button class="btn primary" onclick="publishAddon()">Publish Add-on</button>
+    </div>
+  </section>
+
+  <script>
+    const builderStages = {
+      package: [
+        ['Identity', 'Name the plan and decide which customer segment it serves before pricing and feature gates are applied.'],
+        ['Pricing', 'Set monthly billing, trial behavior, renewal rules, and the commercial value of the package.'],
+        ['Features', 'Choose which Swiftacare modules this package unlocks by default for active subscribers.'],
+        ['Limits', 'Define usage ceilings such as clients, seats, forms, SMS credits, storage, and active cases.'],
+        ['Add-ons', 'Decide which paid unlocks can be attached to this package without changing the base plan.'],
+        ['Review', 'Confirm the resolver output before publishing the package to customers and admins.']
+      ],
+      addon: [
+        ['Details', 'Define the add-on name and type before assigning the feature, usage, seat, or support unlocks.'],
+        ['Pricing', 'Set the add-on price and billing behavior that will attach to an active subscription.'],
+        ['Unlocks', 'Choose exactly which feature flags, usage limits, or premium capabilities this add-on opens.'],
+        ['Availability', 'Control which packages, audiences, and subscription states are eligible to buy this add-on.'],
+        ['Review', 'Confirm the add-on resolver result before publishing it as a paid unlock.']
+      ]
+    };
+
+    function setBuilderStep(builder, index) {
+      const modalId = builder === 'package' ? 'packageModal' : 'addonModal';
+      const modal = document.getElementById(modalId);
+      const stages = builderStages[builder];
+      const stage = stages[index] || stages[0];
+
+      modal.querySelectorAll('.step').forEach((step, stepIndex) => {
+        step.classList.toggle('active', stepIndex === index);
+      });
+
+      document.getElementById(`${builder}StageTitle`).textContent = stage[0];
+      document.getElementById(`${builder}StageCopy`).textContent = stage[1];
+    }
+
+    function hydrateLucideIcons() {
+      if (!window.lucide) return;
+
+      document.querySelectorAll('[data-lucide-icon]').forEach((node) => {
+        node.innerHTML = `<i data-lucide="${node.dataset.lucideIcon}"></i>`;
+      });
+
+      window.lucide.createIcons({
+        attrs: {
+          'stroke-width': 2,
+          'aria-hidden': 'true'
+        }
+      });
+    }
+
+    window.addEventListener('load', hydrateLucideIcons);
+
+    function setTab(tabName) {
+      document.querySelectorAll('.tab').forEach(tab => {
+        tab.classList.toggle('active', tab.dataset.tab === tabName);
+      });
+
+      document.querySelectorAll('.tab-page').forEach(page => {
+        page.classList.toggle('active', page.id === tabName);
+      });
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.add('show');
+
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+
+    function openDrawer(title, subtitle, body, footer) {
+      document.getElementById('drawerTitle').textContent = title;
+      document.getElementById('drawerSubtitle').textContent = subtitle;
+      document.getElementById('drawerBody').innerHTML = body;
+      document.getElementById('drawerFooter').innerHTML = footer;
+
+      document.getElementById('drawerBackdrop').classList.add('show');
+      document.getElementById('drawer').classList.add('show');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('show');
+      document.getElementById('drawer').classList.remove('show');
+    }
+
+    function openFeatureDrawer(name, key) {
+      openDrawer(
+        'Configure Feature',
+        key,
+        `
+          <div class="form-group">
+            <label class="label">Feature name</label>
+            <input class="input" value="${name}" />
+          </div>
+
+          <div class="form-group">
+            <label class="label">Lifecycle</label>
+            <select class="select">
+              <option>${key.includes('telehealth') ? 'Beta' : 'Stable'}</option>
+              <option>Internal</option>
+              <option>Stable</option>
+              <option>Deprecated</option>
+              <option>Retired</option>
+            </select>
+          </div>
+
+          <div class="split-row">
+            <div>
+              <strong>Global availability</strong>
+              <div class="hint">Allows eligible plans and add-ons to expose this feature.</div>
+            </div>
+            <div class="switch on" onclick="toggleSwitch(this)"><span></span></div>
+          </div>
+
+          <div class="split-row">
+            <div>
+              <strong>Emergency kill switch</strong>
+              <div class="hint">Overrides plans, add-ons, manual grants and beta rollouts.</div>
+            </div>
+            <div class="switch" onclick="toggleSwitch(this)"><span></span></div>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Available to</label>
+            <label class="check-row"><input type="checkbox" checked /> Solo providers</label>
+            <label class="check-row"><input type="checkbox" checked /> Organizations</label>
+            <label class="check-row"><input type="checkbox" /> Patients</label>
+            <label class="check-row"><input type="checkbox" /> Internal admins only</label>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Access source</label>
+            <label class="check-row"><input type="checkbox" checked /> Can be included in packages</label>
+            <label class="check-row"><input type="checkbox" checked /> Can be sold as an add-on</label>
+            <label class="check-row"><input type="checkbox" checked /> Can be granted manually</label>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Commercial gate</label>
+            <select class="select">
+              <option>Package or active add-on required</option>
+              <option>Package only</option>
+              <option>Add-on only</option>
+              <option>Enterprise contract only</option>
+              <option>Internal override only</option>
+            </select>
+          </div>
+
+          <div class="split-row">
+            <div>
+              <strong>Resolver preview</strong>
+              <div class="hint">Clinic Starter: blocked · Clinic Growth: allowed · Solo Pro + add-on: allowed · Suspended subscription: blocked.</div>
+            </div>
+            <span class="pill blue">Policy</span>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Dependencies</label>
+            <label class="check-row"><input type="checkbox" checked /> Appointments</label>
+            <label class="check-row"><input type="checkbox" checked /> Client Management</label>
+            <label class="check-row"><input type="checkbox" checked /> Provider Scheduling</label>
+          </div>
+        `,
+        `
+          <button class="btn" onclick="closeDrawer()">Cancel</button>
+          <button class="btn primary" onclick="saveFeature('${name}')">Save Feature</button>
+        `
+      );
+    }
+
+    function openSubscriptionDrawer(customer) {
+      openDrawer(
+        customer,
+        'Subscription detail',
+        `
+          <div class="split-row">
+            <div>
+              <strong>Current Plan</strong>
+              <div class="hint">Clinic Growth · $249/month</div>
+            </div>
+            <span class="pill green">Active</span>
+          </div>
+
+          <div class="usage-list">
+            <div class="usage-row">
+              <div class="usage-meta"><strong>Clients</strong><span>3,420 / 5,000</span></div>
+              <div class="progress"><div class="progress-fill" style="width:68%"></div></div>
+            </div>
+            <div class="usage-row">
+              <div class="usage-meta"><strong>Active Cases</strong><span>180 / 250</span></div>
+              <div class="progress"><div class="progress-fill" style="width:72%"></div></div>
+            </div>
+            <div class="usage-row">
+              <div class="usage-meta"><strong>Team Members</strong><span>21 / 25</span></div>
+              <div class="progress"><div class="progress-fill" style="width:84%"></div></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Active Add-ons</label>
+            <label class="check-row"><input type="checkbox" checked /> SMS Bundle 1,000</label>
+            <label class="check-row"><input type="checkbox" checked /> Advanced Reports</label>
+            <label class="check-row"><input type="checkbox" /> Telehealth Pack</label>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Feature access decisions</label>
+            <div class="split-row">
+              <div>
+                <strong>E-Referral</strong>
+                <div class="hint">Allowed by Clinic Growth package and active subscription.</div>
+              </div>
+              <span class="pill green">Open</span>
+            </div>
+            <div class="split-row">
+              <div>
+                <strong>Advanced Reports</strong>
+                <div class="hint">Allowed by active Advanced Reports add-on.</div>
+              </div>
+              <span class="pill green">Open</span>
+            </div>
+            <div class="split-row">
+              <div>
+                <strong>Telehealth Video</strong>
+                <div class="hint">Not in package; pilot override grants temporary access until Aug 31.</div>
+              </div>
+              <span class="pill purple">Override</span>
+            </div>
+            <div class="split-row">
+              <div>
+                <strong>API Access</strong>
+                <div class="hint">Requires Enterprise contract and global flag is currently disabled.</div>
+              </div>
+              <span class="pill gray">Blocked</span>
+            </div>
+          </div>
+
+          <div class="split-row">
+            <div>
+              <strong>Temporary Override</strong>
+              <div class="hint">Telehealth enabled until Aug 31 for pilot access.</div>
+            </div>
+            <span class="pill amber">Expiring</span>
+          </div>
+        `,
+        `
+          <button class="btn" onclick="openEntitlementDrawer()">Grant Override</button>
+          <button class="btn primary" onclick="showToast('Plan change flow opened')">Change Plan</button>
+        `
+      );
+    }
+
+    function openEntitlementDrawer() {
+      openDrawer(
+        'Grant Access',
+        'Manual entitlement override',
+        `
+          <div class="form-group">
+            <label class="label">Target type</label>
+            <select class="select">
+              <option>Organization</option>
+              <option>Solo Provider</option>
+              <option>User</option>
+              <option>Cohort</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Target</label>
+            <select class="select">
+              <option>UMadison Memorial</option>
+              <option>Dr. James Madison</option>
+              <option>Hope Wellness</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Grant what?</label>
+            <select class="select">
+              <option>Feature Access</option>
+              <option>Add-on Access</option>
+              <option>Usage Limit Increase</option>
+              <option>Temporary Trial Extension</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Feature / Add-on</label>
+            <select class="select">
+              <option>Telehealth Video</option>
+              <option>Advanced Reports</option>
+              <option>SMS Bundle 1,000</option>
+              <option>API Access</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="label">Expiry date</label>
+            <input class="input" type="date" value="2026-08-31" />
+          </div>
+
+          <div class="form-group">
+            <label class="label">Reason</label>
+            <textarea class="textarea">Pilot customer for telehealth rollout.</textarea>
+          </div>
+        `,
+        `
+          <button class="btn" onclick="closeDrawer()">Cancel</button>
+          <button class="btn primary" onclick="grantAccess()">Grant Access</button>
+        `
+      );
+    }
+
+    function openLockedFeature(event, feature) {
+      if (event) event.preventDefault();
+
+      openDrawer(
+        `Unlock ${feature}`,
+        'Commercial upgrade opportunity',
+        `
+          <div class="empty-state">
+            <strong>${feature} is not included in this plan.</strong>
+            This feature is available on Clinic Growth or as a paid add-on.
+            <br><br>
+            Current plan: <strong>Clinic Starter</strong>
+          </div>
+
+          <div class="split-row">
+            <div>
+              <strong>Upgrade to Clinic Growth</strong>
+              <div class="hint">Includes communications, forms, larger limits and advanced workflow tools.</div>
+            </div>
+            <span class="pill blue">$249/mo</span>
+          </div>
+
+          <div class="split-row">
+            <div>
+              <strong>Add Communications Pack</strong>
+              <div class="hint">Unlock this feature only without changing the full plan.</div>
+            </div>
+            <span class="pill blue">$29/mo</span>
+          </div>
+        `,
+        `
+          <button class="btn" onclick="closeDrawer()">Cancel</button>
+          <button class="btn" onclick="openAddonBuilder('Communications Pack')">Add Pack</button>
+          <button class="btn primary" onclick="openPackageBuilder('Clinic Growth')">Upgrade Plan</button>
+        `
+      );
+    }
+
+    function toggleSwitch(el) {
+      el.classList.toggle('on');
+    }
+
+    function saveFeature(name) {
+      closeDrawer();
+      addAudit(`Feature configured: ${name}`, 'Updated settings');
+      showToast(`${name} saved successfully`);
+    }
+
+    function grantAccess() {
+      closeDrawer();
+      addAudit('Manual entitlement granted', 'Pilot access created');
+      showToast('Access granted successfully');
+      setTab('entitlements');
+    }
+
+    function openPackageBuilder(name = 'Clinic Growth') {
+      document.getElementById('packageName').value = name;
+      syncPackagePreview();
+      setBuilderStep('package', 0);
+      document.getElementById('modalBackdrop').classList.add('show');
+      document.getElementById('packageModal').classList.add('show');
+    }
+
+    function openAddonBuilder(name = 'Telehealth Pack') {
+      document.getElementById('addonName').value = name;
+      syncAddonPreview();
+      setBuilderStep('addon', 0);
+      document.getElementById('modalBackdrop').classList.add('show');
+      document.getElementById('addonModal').classList.add('show');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('show');
+      document.getElementById('packageModal').classList.remove('show');
+      document.getElementById('addonModal').classList.remove('show');
+    }
+
+    function syncPackagePreview() {
+      document.getElementById('packagePreviewName').textContent = document.getElementById('packageName').value || 'Untitled Package';
+      document.getElementById('packagePreviewPrice').textContent = document.getElementById('packagePrice').value || '0';
+    }
+
+    function syncAddonPreview() {
+      document.getElementById('addonPreviewName').textContent = document.getElementById('addonName').value || 'Untitled Add-on';
+      document.getElementById('addonPreviewPrice').textContent = document.getElementById('addonPrice').value || '0';
+    }
+
+    function publishPackage() {
+      const name = document.getElementById('packageName').value;
+      closeModal();
+      addAudit(`Package published: ${name}`, 'Package made active');
+      showToast(`${name} published successfully`);
+      setTab('packages');
+    }
+
+    function publishAddon() {
+      const name = document.getElementById('addonName').value;
+      closeModal();
+      addAudit(`Add-on published: ${name}`, 'Add-on made active');
+      showToast(`${name} published successfully`);
+      setTab('addons');
+    }
+
+    function addAudit(action, detail) {
+      const auditTable = document.getElementById('auditTable');
+      const auditPreview = document.getElementById('auditPreview');
+
+      const row = `
+        <tr>
+          <td>${action}</td>
+          <td>Previous</td>
+          <td>${detail}</td>
+          <td>Tiberius</td>
+          <td>Now</td>
+        </tr>
+      `;
+
+      auditTable.insertAdjacentHTML('afterbegin', row);
+
+      auditPreview.insertAdjacentHTML('afterbegin', `
+        <tr>
+          <td>${action}</td>
+          <td>Tiberius</td>
+          <td>Now</td>
+        </tr>
+      `);
+    }
+
+    function filterTable(tableId, query) {
+      const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+      const q = query.toLowerCase();
+
+      rows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    }
+
+    document.getElementById('globalSearch').addEventListener('keydown', function (event) {
+      if (event.key === 'Enter') {
+        showToast(`Searching for "${this.value}"`);
+      }
+    });
+  </script>
+</body>
+</html>
